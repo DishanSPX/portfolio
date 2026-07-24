@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b16" />
+    <meta name="description" content="Portfolio of Payagalage Dishan Sanjaya Perera, founder of ALFA Network LK Pvt Ltd, cybersecurity enthusiast, and network security consultant based in Tokyo." />
+    <meta name="author" content="Payagalage Dishan Sanjaya Perera" />
+    <title>Dishan Sanjaya Perera | Portfolio</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #030508;
+        --bg-elevated: rgba(15, 20, 25, 0.6);
+        --bg-strong: rgba(255, 255, 255, 0.12);
+        --text: #f7f7f7;
+        --muted: #8b949e;
+        --accent: #52e1c2;
+        --accent-2: #7c83ff;
+        --border: rgba(82, 225, 194, 0.15);
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
+        --radius: 24px;
+        --surface: linear-gradient(145deg, rgba(15,20,25,0.8), rgba(82,225,194,0.05));
+      }
+
+      html[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f4f4f6;
+        --bg-elevated: rgba(255, 255, 255, 0.95);
+        --bg-strong: rgba(10, 10, 10, 0.07);
+        --text: #111111;
+        --muted: #555555;
+        --accent: #009688;
+        --accent-2: #3f51b5;
+        --border: rgba(17, 17, 17, 0.12);
+        --shadow: 0 20px 60px rgba(17, 17, 17, 0.12);
+        --surface: linear-gradient(145deg, rgba(255,255,255,0.98), rgba(250,242,242,0.96));
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        overflow-x: hidden;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      /* Cyber Background Canvas */
+      #cyber-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none; }
+
+      /* Subtle Grid Overlay */
+      body::before {
+        content: ""; position: fixed; inset: 0;
+        background-image: linear-gradient(rgba(82,225,194,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(82,225,194,0.03) 1px, transparent 1px);
+        background-size: 50px 50px; mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 90%);
+        pointer-events: none; z-index: -1;
+      }
+
+      .orb { position: fixed; border-radius: 50%; filter: blur(60px); opacity: 0.15; pointer-events: none; animation: float 12s ease-in-out infinite; z-index: -1; }
+      .orb.one { width: 300px; height: 300px; background: var(--accent); top: 5%; left: -5%; }
+      .orb.two { width: 250px; height: 250px; background: var(--accent-2); bottom: 10%; right: -5%; animation-duration: 16s; }
+
+      @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; display: block; }
+      button, input, textarea { font: inherit; }
+
+      .container { width: min(1160px, calc(100% - 2rem)); margin: 0 auto; }
+
+      .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(20px); background: rgba(3, 5, 8, 0.8); border-bottom: 1px solid var(--border); }
+      html[data-theme="light"] .nav { background: rgba(245,247,255,0.8); }
+      .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; gap: 1rem; }
+      
+      .brand { font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; font-size: 1rem; padding: 0.3rem 0.5rem; border-radius: 999px; background: linear-gradient(135deg, rgba(82,225,194,0.18), rgba(0,0,0,0.38)); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); color: var(--accent); }
+      
+      .nav-links { display: flex; gap: 1.2rem; align-items: center; color: var(--muted); }
+      .nav-links a { position: relative; transition: color 0.3s ease; font-size: 0.95rem; }
+      .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.3s ease; }
+      .nav-links a:hover { color: var(--text); }
+      .nav-links a:hover::after { width: 100%; }
+      
+      .nav-toggle, .theme-toggle, .lang-toggle, .terminal-toggle { border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text); padding: 0.65rem 0.8rem; border-radius: 999px; cursor: pointer; transition: all 0.3s ease, transform 0.2s ease; }
+      .nav-toggle:hover, .theme-toggle:hover, .lang-toggle:hover, .terminal-toggle:hover { border-color: var(--accent); background: rgba(82,225,194,0.1); color: var(--accent); transform: scale(1.05); }
+      .terminal-toggle { font-family: monospace; font-weight: bold; }
+      .nav-toggle { display: none; }
+
+      .hero { padding: 2.2rem 0 2.6rem; position: relative; min-height: calc(100vh - 72px); display: flex; align-items: center; }
+      .hero-grid { display: grid; gap: 2rem; grid-template-columns: 1.1fr 0.9fr; align-items: start; width: 100%; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.9rem; border-radius: 999px; background: rgba(82,225,194,0.1); color: var(--accent); border: 1px solid rgba(82,225,194,0.24); margin-bottom: 1rem; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05); font-family: monospace; }
+      h1, h2, h3 { line-height: 1.1; letter-spacing: -0.03em; }
+      .hero h1 { font-size: clamp(2.3rem, 4.6vw, 4.2rem); margin-bottom: 1rem; max-width: 700px; }
+      .hero p { font-size: 1.03rem; color: var(--muted); max-width: 650px; margin-bottom: 1.4rem; font-weight: 500; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.4rem; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; border-radius: 999px; padding: 0.9rem 1.2rem; font-weight: 700; border: 1px solid transparent; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; cursor: pointer; }
+      .btn:hover { transform: translateY(-2px); }
+      .btn-primary { color: #000; background: linear-gradient(135deg, var(--accent), #2ec7b8); box-shadow: 0 14px 36px rgba(82,225,194,0.25); animation: pulse-glow 2.5s ease-in-out infinite; }
+      @keyframes pulse-glow { 0%, 100% { box-shadow: 0 14px 36px rgba(82,225,194,0.25); } 50% { box-shadow: 0 14px 48px rgba(82,225,194,0.4); } }
+      .btn-primary:hover { animation: none; box-shadow: 0 18px 48px rgba(82,225,194,0.5); }
+      .btn-secondary { border-color: var(--border); background: var(--bg-elevated); transition: all 0.3s ease; }
+      .btn-secondary:hover { border-color: var(--accent); background: rgba(82,225,194,0.08); color: var(--accent); }
+      
+      .hero-stats { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+      .stat-card { min-width: 140px; padding: 0.95rem 1rem; border-radius: 16px; border: 1px solid var(--border); background: var(--bg-elevated); backdrop-filter: blur(12px); border-left: 4px solid var(--accent); }
+      .stat-card strong { display: block; font-size: 1.2rem; margin-bottom: 0.2rem; font-family: monospace; color: var(--accent); }
+      
+      .hero-card { position: relative; padding: 1rem; border-radius: 30px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; margin-top: -0.8rem; }
+      .hero-card::before, .hero-card::after { content: ""; position: absolute; border-radius: 50%; filter: blur(20px); opacity: 0.6; }
+      .hero-card::before { width: 200px; height: 200px; background: rgba(82,225,194,0.15); top: -40px; right: -25px; }
+      .hero-card::after { width: 180px; height: 180px; background: rgba(124,131,255,0.15); bottom: -40px; left: -25px; }
+      .portrait { position: relative; z-index: 1; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
+      .portrait svg { width: 100%; height: auto; display: block; }
+
+      .panel { padding: 4.5rem 0; }
+      .section-title { display: flex; justify-content: space-between; gap: 1rem; align-items: end; margin-bottom: 1.6rem; padding: 0.95rem 1.1rem; border-radius: 18px; background: linear-gradient(135deg, rgba(82,225,194,0.08), rgba(0,0,0,0.5)); border: 1px solid rgba(82,225,194,0.2); box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 0 20px rgba(82,225,194,0.05); border-left: 6px solid var(--accent); }
+      .section-title h2 { font-size: clamp(1.55rem, 2.4vw, 2rem); }
+      .section-title p { color: var(--muted); }
+      
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+      
+      .card { border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-elevated); backdrop-filter: blur(12px); box-shadow: var(--shadow); padding: 1.3rem 1.25rem; position: relative; overflow: hidden; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; gap: 0.75rem;}
+      .card:hover { transform: translateY(-8px) scale(1.01); border-color: var(--accent); box-shadow: 0 40px 100px rgba(82,225,194,0.12); }
+      .card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(82,225,194,0.05), transparent 58%, rgba(124,131,255,0.03)); opacity: 0.9; pointer-events: none; }
+      .card h3 { font-size: 1.08rem; margin-bottom: 0.28rem; letter-spacing: -0.01em; color: var(--accent); }
+      .card p { color: var(--muted); font-size: 0.97rem; line-height: 1.7; flex-grow: 1; }
+      
+      .about p { color: var(--muted); margin-top: 0.7rem; font-size: 1rem; }
+      .avatar-pill { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; background: rgba(0,0,0,0.4); margin-top: 1rem; }
+      .avatar-pill strong { font-size: 0.95rem; }
+      
+      .icon-badge { display: inline-flex; align-items: center; justify-content: center; width: 2.7rem; height: 2.7rem; border-radius: 14px; background: rgba(0,0,0,0.5); border: 1px solid rgba(82,225,194,0.4); font-size: 1.1rem; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 0 14px rgba(82,225,194,0.2); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease; color: var(--accent); }
+      .card:hover .icon-badge { transform: translateY(-4px) scale(1.08) rotate(8deg); border-color: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 0 24px rgba(82,225,194,0.4); }
+      
+      .statement-list { display: grid; gap: 0.8rem; margin-top: 1rem; }
+      .statement-item { padding: 0.85rem 0.95rem; border-radius: 14px; background: rgba(0,0,0,0.3); border: 1px solid rgba(82,225,194,0.15); border-left: 3px solid var(--accent); }
+      .statement-item strong { display: block; margin-bottom: 0.2rem; color: var(--text); }
+      .statement-item p { margin: 0; font-size: 0.95rem; }
+
+      .project-top, .blog-top { display: flex; justify-content: space-between; gap: 0.8rem; align-items: flex-start; }
+      .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.2rem; }
+      .project-tags .chip { padding: 0.4rem 0.65rem; font-size: 0.8rem; background: rgba(82,225,194,0.1); border: 1px solid rgba(82,225,194,0.2); border-radius: 999px; color: var(--accent); font-family: monospace;}
+      
+      .achievement-badge { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(82,225,194,0.4); font-size: 1.2rem; transition: all 0.3s ease; color: var(--accent); margin-bottom: 0.5rem; }
+      .card:hover .achievement-badge { transform: scale(1.12) rotate(-8deg); box-shadow: 0 0 20px rgba(82,225,194,0.3); }
+
+      .review-author { display: flex; align-items: center; gap: 0.8rem; margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1rem;}
+      .review-author-img { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-2); display: flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; }
+      .review-author-info strong { display: block; font-size: 0.9rem; color: var(--text); }
+      .review-author-info span { font-size: 0.8rem; color: var(--muted); font-family: monospace; }
+      .quote-mark { font-size: 2rem; color: rgba(82,225,194,0.3); position: absolute; top: 1rem; right: 1rem; font-family: serif; line-height: 1; }
+      
+      .blog-date { font-family: monospace; font-size: 0.85rem; color: var(--accent-2); }
+      .blog-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-top: auto; transition: gap 0.2s ease; }
+      .blog-link:hover { gap: 0.6rem; }
+      
+      .skill-list { display: grid; gap: 1rem; }
+      .skill-item { display: grid; gap: 0.4rem; }
+      .skill-head { display: flex; justify-content: space-between; font-size: 0.95rem; color: var(--muted); font-family: monospace; }
+      .bar-track { position: relative; width: 100%; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.05); overflow: hidden; }
+      .bar-fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.8s ease; box-shadow: 0 0 10px var(--accent); }
+      
+      .timeline { position: relative; display: grid; gap: 1rem; }
+      .timeline::before { content: ""; position: absolute; left: 12px; top: 2px; bottom: 2px; width: 2px; background: rgba(82,225,194,0.2); }
+      .timeline-item { position: relative; padding-left: 2.2rem; }
+      .timeline-item::before { content: ""; position: absolute; left: 6px; top: 0.5rem; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 10px rgba(82,225,194,0.5); }
+      .timeline-item span { color: var(--accent); font-family: monospace; font-size: 0.85rem; }
+
+      .contact-card { display: grid; gap: 1.2rem; grid-template-columns: 0.95fr 1.05fr; }
+      .contact-list { display: grid; gap: 0.8rem; }
+      .contact-item { display: flex; gap: 0.8rem; align-items: center; padding: 0.9rem 1rem; border-radius: 16px; border: 1px solid var(--border); background: rgba(0,0,0,0.4); transition: all 0.3s ease; }
+      .contact-item:hover { border-color: var(--accent); background: rgba(82,225,194,0.05); box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 0 18px rgba(82,225,194,0.1); }
+      
+      form { display: grid; gap: 0.9rem; }
+      input, textarea { width: 100%; padding: 0.9rem 1rem; border-radius: 14px; border: 1px solid var(--border); background: rgba(0,0,0,0.5); color: var(--text); outline: none; transition: all 0.3s ease; font-family: inherit; }
+      input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(82,225,194,0.15); background: rgba(0,0,0,0.8); }
+      textarea { min-height: 120px; resize: vertical; }
+      
+      .footer { padding: 2rem 0 3rem; color: var(--muted); text-align: center; border-top: 1px solid var(--border); margin-top: 2rem; }
+      .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+
+      /* Terminal Overlay Window */
+      .terminal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 1; transition: opacity 0.3s ease; }
+      .terminal-overlay.hidden { opacity: 0; pointer-events: none; }
+      .terminal-window { width: 90%; max-width: 800px; height: 60vh; background: #0d1117; border: 1px solid var(--accent); border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 0 40px rgba(82,225,194,0.2); }
+      .terminal-header { background: #161b22; padding: 0.5rem 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #30363d; font-family: monospace; color: #8b949e; }
+      .terminal-header button { background: transparent; border: none; color: #ff5555; cursor: pointer; font-size: 1rem; }
+      .terminal-body { padding: 1rem; flex-grow: 1; overflow-y: auto; font-family: monospace; color: var(--accent); font-size: 1rem; }
+      .terminal-input-line { display: flex; padding: 0 1rem 1rem 1rem; font-family: monospace; background: #0d1117; }
+      .prompt { color: var(--accent-2); margin-right: 0.5rem; }
+      #terminal-input { background: transparent; border: none; color: #f0f6fc; outline: none; flex-grow: 1; padding: 0; font-family: monospace; font-size: 1rem; }
+
+      @media (max-width: 980px) {
+        .nav-links { display: none; position: absolute; top: 64px; right: 1rem; flex-direction: column; background: var(--bg-elevated); border: 1px solid var(--border); padding: 1rem; border-radius: 16px; backdrop-filter: blur(20px); box-shadow: var(--shadow); }
+        .nav-links.open { display: flex; }
+        .nav-toggle { display: inline-flex; }
+      }
+      @media (max-width: 920px) {
+        .hero { min-height: auto; padding: 3rem 0 2.5rem; }
+        .hero-grid, .contact-card { grid-template-columns: 1fr; }
+        .grid-3 { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 720px) {
+        .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        .section-title { flex-direction: column; align-items: start; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Cyber Node Network Background -->
+    <canvas id="cyber-bg"></canvas>
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <!-- Terminal Overlay (Hidden by default) -->
+    <div id="terminal-overlay" class="terminal-overlay hidden">
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <span>root@dishan-sys:~</span>
+          <button id="close-terminal">✖</button>
+        </div>
+        <div id="terminal-output" class="terminal-body">
+          <p>ALFA OS [Version 2.0.4]<br>(c) Dishan Sanjaya Perera. Security Protocols Initiated.</p>
+          <p>Type 'help' to see available commands.</p>
+        </div>
+        <div class="terminal-input-line">
+          <span class="prompt">guest@dishan:~$</span>
+          <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+    </div>
+
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="#top" class="brand">&lt;Dishan Sanjaya Perera/&gt;</a>
+        <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#about" data-en="About" data-ja="について">About</a>
+          <a href="#services" data-en="Services" data-ja="サービス">Services</a>
+          <a href="#skills" data-en="Skills" data-ja="スキル">Skills</a>
+          <a href="#projects" data-en="Work" data-ja="作品">Work</a>
+          <a href="#achievements" data-en="Achievements" data-ja="実績">Achievements</a>
+          <a href="#blog" data-en="Blog" data-ja="ブログ">Blog</a>
+          <a href="#reviews" data-en="Reviews" data-ja="レビュー">Reviews</a>
+          <a href="#contact" data-en="Contact" data-ja="お問い合わせ">Contact</a>
+          <button class="theme-toggle" type="button" aria-label="Toggle theme">☀︎</button>
+          <button class="lang-toggle" type="button" aria-label="Toggle language">🌐</button>
+          <button id="open-terminal" class="terminal-toggle" type="button" aria-label="Open Terminal">&gt;_</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero container">
+        <div class="hero-grid">
+          <div class="reveal">
+            <div class="eyebrow" data-translate="eyebrow">Initializing Secure Environment...</div>
+            <h1 data-translate="heroTitle">Securing networks, building trust, and shaping the future of cybersecurity.</h1>
+            <p data-translate="heroDesc">Technology entrepreneur and cybersecurity-focused strategist based in Tokyo, building secure digital environments and turning complex security challenges into practical, trusted solutions.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects" data-translate="exploreBtn">Explore my work</a>
+              <a class="btn btn-secondary" href="resume.txt" download data-translate="downloadBtn">Download Resume</a>
+              <a class="btn btn-secondary" href="public_key.asc" download>🔑 PGP Key</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-card">
+                <strong data-count="8">0</strong>
+                <span data-translate="yearsLabel">Years in Cyber Defense</span>
+              </div>
+              <div class="stat-card">
+                <strong data-count="20">0</strong>
+                <span data-translate="initiativesLabel">Security Audits</span>
+              </div>
+              <div class="stat-card">
+                <strong data-count="100">0</strong>
+                <span data-translate="focusLabel">% Focus on Resilience</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card reveal">
+            <div class="portrait" aria-hidden="true">
+              <svg viewBox="0 0 520 620" role="img">
+                <rect width="520" height="620" fill="#030508" />
+                <circle cx="260" cy="220" r="120" fill="#52e1c2" opacity="0.8" />
+                <rect x="112" y="320" width="296" height="220" rx="34" fill="url(#g)" />
+                <circle cx="260" cy="198" r="88" fill="#f3d1bb" />
+                <path d="M166 330c26-94 124-124 188-88 56 31 74 110 44 166H166Z" fill="#111827" />
+                <circle cx="232" cy="196" r="8" fill="#111827" />
+                <circle cx="286" cy="196" r="8" fill="#111827" />
+                <path d="M232 244c16 18 40 18 56 0" stroke="#111827" stroke-width="8" stroke-linecap="round" fill="none" />
+                <defs>
+                  <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#2ec7b8" />
+                    <stop offset="100%" stop-color="#52e1c2" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="panel">
+        <div class="container">
+          <div class="section-title reveal">
+            <h2 data-section-title="aboutTitle">System Overview</h2>
+            <p data-section-desc="aboutDesc">Security-driven professional focusing on architectural integrity and risk mitigation.</p>
+          </div>
+          <div class="grid-2">
+            <div class="card about reveal">
+              <h3>Execution Profile</h3>
+              <p>My journey began with a fundamental question: <strong>How can we build digital systems that are both powerful and secure?</strong> What started as curiosity about network behavior under pressure evolved into a deep commitment to security resilience, architectural integrity, and responsible innovation.</p>
+              <p>Over eight years, I've moved from exploration to execution—building platforms, advising organizations, and contributing to the cybersecurity ecosystem. Every project reinforced one belief: <strong>Security isn't an afterthought; it's a foundation.</strong></p>
+              <div class="avatar-pill">
+                <span>🛡️</span>
+                <strong>Open for cybersecurity consulting & architecture</strong>
+              </div>
+            </div>
+            <div class="card about reveal">
+              <h3>Core Directives</h3>
+              <div class="statement-list">
+                <div class="statement-item">
+                  <strong>Architectural security thinking</strong>
+                  <p>Building systems from first principles with threat modeling embedded at every layer.</p>
+                </div>
+                <div class="statement-item">
+                  <strong>Deep technical expertise</strong>
+                  <p>Combining hands-on security research and network architecture knowledge.</p>
+                </div>
+                <div class="statement-item">
+                  <strong>Disciplined execution</strong>
+                  <p>Delivering results with a calm approach to complex, high-stakes security challenges.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="panel">
+        <div class="container">
+          <div class="section-title reveal">
+            <h2 data-section-title="servicesTitle">Active Modules</h2>
+            <p data-section-desc="servicesDesc">Cybersecurity consulting and technology strategy.</p>
+          </div>
+          <div class="grid-3" id="services-grid"></div>
+        </div>
+      </section>
+
+      <section id="skills" class="panel">
+        <div class="container">
+          <div class="section-title reveal">
+            <h2 data-section-title="skillsTitle">Technical Proficiencies</h2>
+            <p data-section-desc="skillsDesc">Practical expertise in security operations and testing.</p>
+          </div>
+          <div class="grid-2">
+            <div class="card reveal">
+              <div class="skill-list" id="skills-list"></div>
+            </div>
+            <div class="card reveal">
+              <h3>Execution Logs</h3>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <span>2024 — Present</span>
+                  <h3>Founder & CEO, ALFA Network LK Pvt Ltd</h3>
+                  <p>Leading a growing platform focused on network security solutions, consulting, and education.</p>
+                </div>
+                <div class="timeline-item">
+                  <span>2022 — Present</span>
+                  <h3>Cybersecurity Consultant</h3>
+                  <p>Advising organizations on network security assessment, wireless security, and resilience strategies.</p>
+                </div>
+                <div class="timeline-item">
+                  <span>2020 — 2022</span>
+                  <h3>Technology Research</h3>
+                  <p>Exploring emerging technologies and building practical knowledge around security testing.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="panel">
+        <div class="container">
+          <div class="section-title reveal">
+            <h2 data-section-title="projectsTitle">Deployed Operations</h2>
+            <p data-section-desc="projectsDesc">Security-focused initiatives shaping my professional path.</p>
+          </div>
+          <div class="grid-3" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- NEW: Achievements Section -->
+      <section id="achievements" class="panel">
+        <div class="container">
+          <div class="section-title reveal">
+            <h2 data-section-title="achievementsTitle">Certifications & Accolades</h2>
+            <p data-section-desc="achievementsDesc">Verified credentials and professional milestones.</p>
+          </div>
+          <div class="grid-3" id="achievements-grid"></div>
+        </div>
+      </section>
+
+      <!-- NEW: Blog Section -->
+      <section id="blog" class="panel">
+        <div class="container">
+          <div class="section-title reveal">
+            <h2 data-section-title="blogTitle">Threat Intel & Insights</h2>
+            <p data-section-desc="blogDesc">Latest articles on network architecture and vulnerability research.</p>
+          </div>
+          <div class="grid-3" id="blog-grid"></div>
+        </div>
+      </section>
+
+      <!-- NEW: Reviews / Testimonials Section -->
+      <section id="reviews" class="panel">
+        <div class="container">
+          <div class="section-title reveal">
+            <h2 data-section-title="reviewsTitle">Clearance Records</h2>
+            <p data-section-desc="reviewsDesc">Endorsements from clients and industry peers.</p>
+          </div>
+          <div class="grid-3" id="reviews-grid"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="panel">
+        <div class="container">
+          <div class="section-title reveal">
+            <h2 data-section-title="contactTitle">Establish Connection</h2>
+            <p data-section-desc="contactDesc">Open for strategic collaborations and security-focused partnerships.</p>
+          </div>
+          <div class="contact-card">
+            <div class="card reveal">
+              <div class="contact-list">
+                <div class="contact-item">✉️ dishan077sanjaya@gmail.com</div>
+                <div class="contact-item">📍 Tokyo, Japan</div>
+                <div class="contact-item">📱 +81 70 8516 2317</div>
+                <div class="contact-item">🌐 www.alfanetworklk.com</div>
+              </div>
+            </div>
+            <div class="card reveal">
+              <form action="#" method="POST">
+                <label for="name" class="sr-only">Your name</label>
+                <input type="text" id="name" name="name" placeholder="Target Identifier (Name)" required />
+                <label for="email" class="sr-only">Your email</label>
+                <input type="email" id="email" name="email" placeholder="Return Address (Email)" required />
+                <label for="message" class="sr-only">Your message</label>
+                <textarea id="message" name="message" placeholder="Encrypted Payload (Message content)" required></textarea>
+                <button class="btn btn-primary" type="submit">Execute Transmission</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>© <span id="year"></span> Dishan Sanjaya Perera. Built with care, clarity, and a premium cybersecurity-focused feel.</p>
+      </div>
+    </footer>
+
+    <script>
+      // --- CYBER NODE NETWORK BACKGROUND ANIMATION ---
+      const canvas = document.getElementById('cyber-bg');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+      
+      function getAccentColor() {
+        return document.documentElement.getAttribute('data-theme') === 'light' 
+          ? 'rgba(0, 150, 136, ' 
+          : 'rgba(82, 225, 194, ';
+      }
+
+      function initCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      
+      window.addEventListener('resize', initCanvas);
+      initCanvas();
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.7;
+          this.vy = (Math.random() - 0.5) * 0.7;
+          this.radius = Math.random() * 1.5 + 0.5;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0 || this.y > height) this.vy *= -1;
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = getAccentColor() + '0.7)';
+          ctx.fill();
+        }
+      }
+
+      const particleCount = window.innerWidth < 768 ? 40 : 80;
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+
+      let mouse = { x: null, y: null };
+      window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+      window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+        const accentStr = getAccentColor();
+        
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+          
+          for (let j = i + 1; j < particles.length; j++) {
+            let dx = particles[i].x - particles[j].x;
+            let dy = particles[i].y - particles[j].y;
+            let dist = Math.sqrt(dx * dx + dy * dy);
+            
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = accentStr + (1 - dist/120) * 0.4 + ')';
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+
+          if (mouse.x && mouse.y) {
+            let dxMouse = particles[i].x - mouse.x;
+            let dyMouse = particles[i].y - mouse.y;
+            let distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+            if (distMouse < 150) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = accentStr + (1 - distMouse/150) * 0.5 + ')';
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animateCanvas);
+      }
+      animateCanvas();
+
+      // --- DATA ARRAYS ---
+      const services = [
+        { icon: '🛡️', title_en: 'Security Architecture', title_ja: 'セキュリティアーキテクチャ', text_en: 'Strategic guidance on building secure systems, threat modeling, and resilience planning.', text_ja: '安全なシステム構築、脅威モデリング、レジリエンス計画に関する戦略的ガイダンス。' },
+        { icon: '📡', title_en: 'Network Auditing', title_ja: 'ネットワーク監査', text_en: 'Deep-dive evaluations of infrastructure, wireless environments, and access controls.', text_ja: 'インフラ、無線環境、アクセス制御の詳細な評価。' },
+        { icon: '🔒', title_en: 'Risk Mitigation', title_ja: 'リスク軽減', text_en: 'Growth-focused strategy ensuring digital initiatives scale with compliance.', text_ja: 'デジタルイニシアティブがコンプライアンスと共にスケールする戦略。' }
+      ];
+
+      const skills = [
+        { label_en: 'Network Security', label_ja: 'ネットワークセキュリティ', value: 95 },
+        { label_en: 'Wireless Penetration', label_ja: '無線ペネトレーション', value: 92 },
+        { label_en: 'Threat Analysis', label_ja: '脅威分析', value: 91 },
+        { label_en: 'System Hardening', label_ja: 'システム堅牢化', value: 89 },
+        { label_en: 'Security Architecture', label_ja: 'セキュリティアーキテクチャ', value: 87 }
+      ];
+
+      const projects = [
+        { title_en: 'ALFA Network Platform', title_ja: 'ALFA Network プラットフォーム', type_en: 'Cybersecurity Node', type_ja: 'セキュリティノード', tags_en: ['Security', 'Infrastructure'], tags_ja: ['セキュリティ', 'インフラ'], text_en: 'Platform designed to provide practical security solutions and navigate digital transformations securely.', text_ja: '実用的なセキュリティソリューションを提供するプラットフォーム。', impact_en: 'Sustained trust at scale.', impact_ja: '大規模な信頼構築。' },
+        { title_en: 'Wireless Security Lab', title_ja: '無線セキュリティラボ', type_en: 'Research Environment', type_ja: '研究環境', tags_en: ['Wireless', 'Auditing'], tags_ja: ['無線', '監査'], text_en: 'Dedicated environment for rigorous wireless security methodology development.', text_ja: '厳密な無線セキュリティ手法開発に専念した環境。', impact_en: 'Advancing defense methodologies.', impact_ja: '防衛手法の推進。' },
+        { title_en: 'Threat Defense Hub', title_ja: '脅威防衛ハブ', type_en: 'Knowledge Matrix', type_ja: 'ナレッジマトリックス', tags_en: ['Training', 'Analysis'], tags_ja: ['トレーニング', '分析'], text_en: 'Collection of technical guides designed to make security knowledge accessible.', text_ja: 'セキュリティ知識をアクセス可能にする技術ガイド集。', impact_en: 'Democratizing security protocols.', impact_ja: 'セキュリティプロトコルの民主化。' }
+      ];
+
+      const achievements = [
+        { icon: '📜', title_en: 'Certified Ethical Hacker (CEH)', title_ja: '認定ホワイトハッカー (CEH)', text_en: 'EC-Council verified proficiency in ethical hacking and network security protocols.', text_ja: 'EC-Councilによる倫理的ハッキングとネットワークセキュリティの証明。' },
+        { icon: '🏆', title_en: 'Cyber Defense Award 2023', title_ja: 'サイバー防衛アワード 2023', text_en: 'Recognized for outstanding contributions to enterprise network infrastructure resilience.', text_ja: '企業ネットワークインフラのレジリエンスへの貢献に対する表彰。' },
+        { icon: '🛡️', title_en: 'Cisco CCNA Security', title_ja: 'Cisco CCNA セキュリティ', text_en: 'Advanced validation of skills required to develop a security infrastructure and mitigate threats.', text_ja: 'セキュリティインフラの開発と脅威の軽減に必要なスキルの高度な証明。' }
+      ];
+
+      const blog = [
+        { date: 'Oct 12, 2025', title_en: 'Zero Trust Architecture in Modern Networks', title_ja: '最新ネットワークにおけるゼロトラスト・アーキテクチャ', text_en: 'Exploring the shift from perimeter-based security to identity-first verification models.', text_ja: '境界ベースのセキュリティからIDファーストの検証モデルへの移行について。', link: '#' },
+        { date: 'Aug 04, 2025', title_en: 'Auditing Wireless Protocols: A Deep Dive', title_ja: '無線プロトコルの監査：詳細な分析', text_en: 'Practical methodologies for identifying vulnerabilities in WPA3 and enterprise environments.', text_ja: 'WPA3および企業環境における脆弱性を特定するための実践的な手法。', link: '#' },
+        { date: 'Jun 21, 2025', title_en: 'Social Engineering & Threat Vectors', title_ja: 'ソーシャルエンジニアリングと脅威ベクトル', text_en: 'Why human psychology remains the most exploitable layer in cybersecurity defense.', text_ja: 'なぜ人間の心理がサイバーセキュリティ防衛において最も悪用されやすい層なのか。', link: '#' }
+      ];
+
+      const reviews = [
+        { quote_en: "Dishan's architectural approach to our network security overhaul was flawless. He didn't just patch systems; he built a resilient foundation.", quote_ja: "私たちのネットワークセキュリティ見直しにおけるディシャンのアプローチは完璧でした。システムにパッチを当てるだけでなく、弾力性のある基盤を構築してくれました。", name: 'Hiroshi T.', role_en: 'CTO, TechLogistics Tokyo', role_ja: 'CTO, TechLogistics Tokyo', initial: 'H' },
+        { quote_en: "The depth of his wireless auditing caught vulnerabilities we didn't even know existed. Highly recommended for any serious enterprise.", quote_ja: "彼の無線監査の深さは、私たちが存在すら知らなかった脆弱性を発見しました。真剣な企業に強くお勧めします。", name: 'Sarah L.', role_en: 'Director of IT, Apex Systems', role_ja: 'ITディレクター, Apex Systems', initial: 'S' },
+        { quote_en: "ALFA Network transformed how we handle threat mitigation. Dishan combines elite technical skills with clear, strategic communication.", quote_ja: "ALFA Networkは、脅威軽減への対応方法を変革しました。エリートレベルの技術スキルと明確で戦略的なコミュニケーションを兼ね備えています。", name: 'Kenji M.', role_en: 'Operations Lead, Nexus Group', role_ja: 'オペレーションリード, Nexus Group', initial: 'K' }
+      ];
+
+      const translations = {
+        en: {
+          eyebrow: 'Initializing Secure Environment...',
+          heroTitle: 'Securing networks, building trust, and shaping the future of cybersecurity.',
+          heroDesc: 'Technology entrepreneur and cybersecurity-focused strategist based in Tokyo, building secure digital environments and turning complex security challenges into practical, trusted solutions.',
+          exploreBtn: 'Explore my work',
+          downloadBtn: 'Download Resume',
+          yearsLabel: 'Years in Cyber Defense',
+          initiativesLabel: 'Security Audits',
+          focusLabel: '% Focus on Resilience',
+          aboutTitle: 'System Overview',
+          aboutDesc: 'Security-driven professional focusing on architectural integrity and risk mitigation.',
+          servicesTitle: 'Active Modules',
+          servicesDesc: 'Cybersecurity consulting and technology strategy.',
+          skillsTitle: 'Technical Proficiencies',
+          skillsDesc: 'Practical expertise in security operations and testing.',
+          projectsTitle: 'Deployed Operations',
+          projectsDesc: 'Security-focused initiatives shaping my professional path.',
+          achievementsTitle: 'Certifications & Accolades',
+          achievementsDesc: 'Verified credentials and professional milestones.',
+          blogTitle: 'Threat Intel & Insights',
+          blogDesc: 'Latest articles on network architecture and vulnerability research.',
+          reviewsTitle: 'Clearance Records',
+          reviewsDesc: 'Endorsements from clients and industry peers.',
+          contactTitle: 'Establish Connection',
+          contactDesc: 'Open for strategic collaborations and security-focused partnerships.'
+        },
+        ja: {
+          eyebrow: '安全な環境を初期化中...',
+          heroTitle: 'ネットワークを守り、信頼を構築し、サイバーセキュリティの未来を形作ります。',
+          heroDesc: '東京を拠点とするテクノロジー起業家。安全なデジタル環境を構築し、複雑なセキュリティ課題を実用的なソリューションへと変えています。',
+          exploreBtn: '作品を見る',
+          downloadBtn: '履歴書をダウンロード',
+          yearsLabel: 'サイバー防衛年数',
+          initiativesLabel: 'セキュリティ監査',
+          focusLabel: '% レジリエンスへのフォーカス',
+          aboutTitle: 'システム概要',
+          aboutDesc: 'アーキテクチャの完全性とリスク軽減に焦点を当てたプロフェッショナル。',
+          servicesTitle: 'アクティブモジュール',
+          servicesDesc: '最新のサイバーセキュリティコンサルティング。',
+          skillsTitle: '技術的熟練度',
+          skillsDesc: 'セキュリティ運用とテストの実践的専門知識。',
+          projectsTitle: '展開済みオペレーション',
+          projectsDesc: 'プロフェッショナルパスを形作るセキュリティ施策。',
+          achievementsTitle: '資格と実績',
+          achievementsDesc: '検証済みの資格とプロフェッショナルなマイルストーン。',
+          blogTitle: '脅威インテル＆インサイト',
+          blogDesc: 'ネットワークアーキテクチャと脆弱性調査に関する最新記事。',
+          reviewsTitle: 'クリアランス記録',
+          reviewsDesc: 'クライアントや業界の同業者からの推薦。',
+          contactTitle: '接続を確立',
+          contactDesc: '戦略的なコラボレーションとセキュリティに焦点を当てたパートナーシップをお待ちしております。'
+        }
+      };
+
+      // --- RENDERING & UI LOGIC ---
+      const grids = {
+        services: document.getElementById('services-grid'),
+        skills: document.getElementById('skills-list'),
+        projects: document.getElementById('projects-grid'),
+        achievements: document.getElementById('achievements-grid'),
+        blog: document.getElementById('blog-grid'),
+        reviews: document.getElementById('reviews-grid')
+      };
+      
+      const year = document.getElementById('year');
+      if (year) year.textContent = new Date().getFullYear();
+
+      let currentLang = localStorage.getItem('portfolio-lang') || 'en';
+      const langToggle = document.querySelector('.lang-toggle');
+
+      const renderAllContent = () => {
+        const lang = currentLang === 'en' ? 'en' : 'ja';
+        const t = translations[lang];
+        
+        document.querySelectorAll('.nav-links a[data-en]').forEach(el => {
+          el.textContent = currentLang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-ja');
+        });
+
+        document.querySelectorAll('[data-section-title], [data-section-desc], [data-translate]').forEach(el => {
+          const key = el.getAttribute('data-section-title') || el.getAttribute('data-section-desc') || el.getAttribute('data-translate');
+          if (t[key]) el.textContent = t[key];
+        });
+
+        if (grids.services) {
+          grids.services.innerHTML = services.map(s => `
+            <article class="card reveal">
+              <div class="icon-badge">${s.icon}</div>
+              <h3>${s['title_' + lang]}</h3>
+              <p>${s['text_' + lang]}</p>
+            </article>
+          `).join('');
+        }
+        if (grids.skills) {
+          grids.skills.innerHTML = skills.map(s => `
+            <div class="skill-item">
+              <div class="skill-head"><span>> ${s['label_' + lang]}</span><strong>[${s.value}%]</strong></div>
+              <div class="bar-track"><div class="bar-fill" data-value="${s.value}"></div></div>
+            </div>
+          `).join('');
+        }
+        if (grids.projects) {
+          grids.projects.innerHTML = projects.map(p => `
+            <article class="card reveal">
+              <div class="project-top">
+                <strong>${p['title_' + lang]}</strong>
+                <span style="font-family:monospace; color:var(--accent); font-size: 0.85rem;">${p['type_' + lang]}</span>
+              </div>
+              <p>${p['text_' + lang]}</p>
+              <div class="project-tags">${p['tags_' + lang].map(tag => `<span class="chip">${tag}</span>`).join('')}</div>
+            </article>
+          `).join('');
+        }
+        if (grids.achievements) {
+          grids.achievements.innerHTML = achievements.map(a => `
+            <article class="card reveal">
+              <div class="achievement-badge">${a.icon}</div>
+              <h3>${a['title_' + lang]}</h3>
+              <p>${a['text_' + lang]}</p>
+            </article>
+          `).join('');
+        }
+        if (grids.blog) {
+          grids.blog.innerHTML = blog.map(b => `
+            <article class="card reveal">
+              <div class="blog-top"><span class="blog-date">> ${b.date}</span></div>
+              <h3>${b['title_' + lang]}</h3>
+              <p>${b['text_' + lang]}</p>
+              <a href="${b.link}" class="blog-link">Read Log <span aria-hidden="true">→</span></a>
+            </article>
+          `).join('');
+        }
+        if (grids.reviews) {
+          grids.reviews.innerHTML = reviews.map(r => `
+            <article class="card reveal">
+              <div class="quote-mark">"</div>
+              <p style="font-style: italic; position:relative; z-index:2;">${r['quote_' + lang]}</p>
+              <div class="review-author">
+                <div class="review-author-img">${r.initial}</div>
+                <div class="review-author-info">
+                  <strong>${r.name}</strong>
+                  <span>${r['role_' + lang]}</span>
+                </div>
+              </div>
+            </article>
+          `).join('');
+        }
+      };
+      
+      renderAllContent();
+      
+      if (langToggle) {
+        langToggle.textContent = currentLang === 'en' ? '🌐 EN' : '🌐 JP';
+        langToggle.addEventListener('click', () => {
+          currentLang = currentLang === 'en' ? 'ja' : 'en';
+          localStorage.setItem('portfolio-lang', currentLang);
+          langToggle.textContent = currentLang === 'en' ? '🌐 EN' : '🌐 JP';
+          location.reload();
+        });
+      }
+
+      const html = document.documentElement;
+      const themeToggle = document.querySelector('.theme-toggle');
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme) html.setAttribute('data-theme', savedTheme);
+      
+      if (themeToggle) {
+        themeToggle.textContent = html.getAttribute('data-theme') === 'light' ? '🌙' : '☀︎';
+        themeToggle.addEventListener('click', () => {
+          const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          html.setAttribute('data-theme', next);
+          localStorage.setItem('portfolio-theme', next);
+          themeToggle.textContent = next === 'light' ? '🌙' : '☀︎';
+        });
+      }
+
+      const navToggle = document.querySelector('.nav-toggle');
+      const navLinks = document.querySelector('.nav-links');
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+        document.querySelectorAll('.nav-links a').forEach(link => {
+          link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      
+      // Setup observation after a tiny delay so dynamically created elements are caught
+      setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        
+        const bars = document.querySelectorAll('.bar-fill');
+        const barObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.style.width = entry.target.dataset.value + '%';
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.5 });
+        bars.forEach(bar => barObserver.observe(bar));
+      }, 100);
+
+      const counters = document.querySelectorAll('[data-count]');
+      const runCounters = () => {
+        counters.forEach(counter => {
+          const target = Number(counter.dataset.count);
+          const duration = 1200;
+          const startTime = performance.now();
+          const step = (time) => {
+            const progress = Math.min((time - startTime) / duration, 1);
+            counter.textContent = Math.floor(progress * target);
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+      };
+
+      const heroStats = document.querySelector('.hero-stats');
+      if (heroStats) {
+        const counterObserver = new IntersectionObserver((entries, obs) => {
+          if (entries[0].isIntersecting) { runCounters(); obs.disconnect(); }
+        }, { threshold: 0.5 });
+        counterObserver.observe(heroStats);
+      }
+
+      // --- TERMINAL LOGIC ---
+      const terminalOverlay = document.getElementById('terminal-overlay');
+      const openTerminalBtn = document.getElementById('open-terminal');
+      const closeTerminalBtn = document.getElementById('close-terminal');
+      const terminalInput = document.getElementById('terminal-input');
+      const terminalOutput = document.getElementById('terminal-output');
+
+      if (openTerminalBtn) openTerminalBtn.addEventListener('click', () => { terminalOverlay.classList.remove('hidden'); setTimeout(() => terminalInput.focus(), 100); });
+      if (closeTerminalBtn) closeTerminalBtn.addEventListener('click', () => terminalOverlay.classList.add('hidden'));
+
+      if (terminalInput) {
+        terminalInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            const command = terminalInput.value.trim().toLowerCase();
+            terminalInput.value = '';
+            
+            const echo = document.createElement('p');
+            echo.innerHTML = `<span style="color: var(--accent-2);">guest@dishan:~$</span> ${command}`;
+            terminalOutput.appendChild(echo);
+            
+            const response = document.createElement('p');
+            switch (command) {
+              case 'help': response.innerHTML = "Commands: <br> - <strong>whoami</strong>: User info<br> - <strong>skills</strong>: Core competencies<br> - <strong>clear</strong>: Clear screen<br> - <strong>exit</strong>: Close terminal"; break;
+              case 'whoami': response.textContent = "Dishan Sanjaya Perera - Founder & CEO @ ALFA Network LK Pvt Ltd."; break;
+              case 'skills': response.textContent = "Network Security [95%] | Risk Assessment [91%] | Penetration Testing [89%]"; break;
+              case 'clear': terminalOutput.innerHTML = ''; return;
+              case 'exit': terminalOverlay.classList.add('hidden'); return;
+              case '': return;
+              default: response.textContent = `Command not found: ${command}. Type 'help' for available commands.`; response.style.color = "#ff5555";
+            }
+            terminalOutput.appendChild(response);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
